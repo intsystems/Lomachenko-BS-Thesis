@@ -1,0 +1,12 @@
+.texmf/
+.build/
+.DS_Store
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.log
+*.toc
+*.nav
+*.snm
+*.synctex.gz

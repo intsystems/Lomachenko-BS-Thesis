@@ -1,0 +1,170 @@
+\documentclass{beamer}
+
+
+\usepackage[T1,T2A]{fontenc}
+\usepackage[main=russian,english]{babel}
+
+\usepackage{cmap}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{amssymb,amsfonts,amsmath}
+
+\usecolortheme{beaver}
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[page number]
+\setbeamertemplate{blocks}[rounded=true,shadow=true]
+\setbeamersize{text margin left=0.5cm,text margin right=0.5cm}
+
+\input{newcommands}
+\title{О применении конусов Дикина\\в задачах конической оптимизации}
+\author[О.\,С.~Ломаченко]{Олег Станиславович Ломаченко\\
+\small{Научный руководитель: д.ф.-м.н. Р.\,Ф.~Хильдебранд}}
+\institute{Кафедра интеллектуальных систем ФПМИ МФТИ\\
+Специализация: Интеллектуальный анализ данных\\
+Направление: Информатика и вычислительная физика}
+\date{Долгопрудный --- 2026}
+\begin{document}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\addtobeamertemplate{block begin}{}{\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}}
+\begin{frame}
+\thispagestyle{empty}
+\maketitle
+\end{frame}
+
+\begin{frame}{Постановка задачи конической оптимизации}
+\begin{block}{Дано}
+\begin{itemize}
+\item $A\in\mathbb R^{m\times n}$, $b\in\mathbb R^m$, $c\in\mathbb R^n$,
+\item $K\subseteq\mathbb R^n$ --- замкнутый выпуклый конус.
+\end{itemize}
+\end{block}
+\bigskip
+\begin{block}{Задача конического программирования}
+\large
+\[
+  \begin{array}{ll}
+  \displaystyle\min_{x\in\mathbb R^n} & c^\top x\\[5pt]
+  \mathrm{s.t.} & Ax=b,\\[2pt]
+                & x\in K.
+  \end{array}
+\]
+\end{block}
+\end{frame}
+
+\begin{frame}{Коническая оптимизация в машинном обучении}
+\begin{block}{Бинарная классификация (линейный SVM)}
+\href{https://www.csie.ntu.edu.tw/~cjlin/papers/libsvm.pdf}{\textcolor{blue}{Chang, Lin (2011). LIBSVM, \S\,2.1.}}
+\end{block}
+\medskip
+\begin{block}{Отбор признаков в регрессии (LASSO)}
+\href{https://doi.org/10.1111/j.2517-6161.1996.tb02080.x}{\textcolor{blue}{Tibshirani (1996). Regression Shrinkage and Selection via the Lasso.}}
+\end{block}
+\medskip
+\begin{block}{Сведение к задаче на конусе второго порядка}
+\href{https://docs.mosek.com/modeling-cookbook/cqo.html}{\textcolor{blue}{MOSEK Modeling Cookbook, \S\,3.2. Conic quadratic modeling.}}
+\end{block}
+\end{frame}
+
+\begin{frame}{Барьерные методы и эллипсоиды Дикина}
+\begin{block}{Барьерный метод}
+Пусть $F$ --- логарифмически однородный самосогласованный барьер на $K$ с параметром $\nu\ge2$. При $\mu_0>0$ и $0<\sigma<1$
+\[
+ x_{\mu_k}=\argmin_{Ax=b,\;x\in\operatorname{int}K}
+ \{c^\top x+\mu_k F(x)\},\qquad \mu_{k+1}=\sigma\mu_k.
+\]
+\end{block}
+Для $w\in\operatorname{int}K$ положим $H=F''(w)$, $\norm{d}^2=d^\top H d$.
+\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Эллипсоид Дикина}
+\[
+ E_w=\{z:\norm{z-w}\le1\}.
+\]
+Единичный шар в локальной метрике барьера, $E_w\subseteq K$.
+\end{block}
+\column{.49\textwidth}
+\begin{block}{Конус Дикина}
+\[
+ D_w=\{\lambda z:\lambda\ge0,\ z\in E_w\}.
+\]
+Лучи из начала координат через $E_w$ образуют $D_w\subseteq K$.
+\end{block}
+\end{columns}
+\medskip
+{\scriptsize\color{blue}
+\href{https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf}{Boyd, Vandenberghe (2004), гл.~11}\quad
+\href{https://www.mathnet.ru/rus/dan33112}{Дикин (1967)}\quad
+\href{https://www2.isye.gatech.edu/~nemirovs/Lect_IPM.pdf}{Nemirovski, лекция 2}}
+\end{frame}
+
+\begin{frame}{Средний аппроксимирующий конус}
+\begin{block}{Семейство конусов при $1\le\alpha\le\nu-1$}
+\[
+ K_{w,\alpha}=\{z:-F'(w)^\top z\ge\sqrt{\alpha}\,\norm{z}\},\qquad
+ D_w=K_{w,\nu-1}\subseteq K\subseteq K_{w,1}.
+\]
+Для среднего конуса $\alert{\midp=\sqrt{\nu-1}}$.
+\end{block}
+\begin{block}{Связь с двойственной задачей}
+Для барьера $\Phi_\alpha(z)=-\frac{\nu}{2}\log((F'(w)^\top z)^2-\alpha\norm{z}^2)$
+при $w=x_\mu$ получаем ту же двойственную точку
+\[
+ -\mu\Phi_\alpha'(w)=-\mu F'(w)=s_\mu.
+\]
+Гессианы совпадают при $\alpha=\nu/2$.
+\end{block}
+\begin{block}{Цель работы}
+Исследовать, как аппроксимация средним конусом может улучшить численные методы конической оптимизации.
+\end{block}
+\end{frame}
+
+\begin{frame}{Сходимость при произвольном выборе центров}
+\begin{block}{Аппроксимирующая задача}
+Для $w\in\operatorname{int}K$, $Aw=b$ положим
+\[
+ v_{w,\alpha}=\inf\{c^\top z:Az=b,\ z\in K_{w,\alpha}\}.
+\]
+\end{block}
+\begin{block}{Теорема 1 (Ломаченко, 2026)}
+Сходимость центров $w_k$ к решению $x^*$ в общем случае
+\underline{не гарантирует} сходимости минимумов на средних конусах.
+Даже при единственном решении задача на среднем конусе может быть не ограничена снизу
+\[
+ \alert{v_{w_k,\midp}=-\infty}\qquad \text{при всех достаточно больших }k.
+\]
+\end{block}
+\begin{block}{Геометрическая причина}
+Средний конус может выходить за пределы $K$ и содержать направление $d$ с $Ad=0$ и $c^\top d<0$. Тогда вдоль луча $w_k+td$ при $t\to+\infty$ цель убывает без ограничения.
+\end{block}
+\end{frame}
+
+\begin{frame}{Сходимость вдоль центральной траектории}
+Пусть при всех достаточно малых $\mu>0$ существуют центральные точки $x_\mu$. Для $1\le\alpha\le\nu-1$ минимум достигается. Обозначим
+\[
+ z_{\mu,\alpha}\in\argmin_{Az=b,\;z\in K_{x_\mu,\alpha}}c^\top z,\qquad
+ v_{\mu,\alpha}=c^\top z_{\mu,\alpha}.
+\]
+\begin{block}{Теорема 2 (Ломаченко, 2026). Сходимость точек}
+Если решение $x^*$ единственно и $x_\mu\to x^*$, то для каждого фиксированного $\alpha$ при $\mu\downarrow0$
+\[
+ \alert{\|z_{\mu,\alpha}-x^*\|_2\longrightarrow0}.
+\]
+По непрерывности цели отсюда следует $v_{\mu,\alpha}\to v^*$.
+\end{block}
+\begin{block}{Теорема 3 (Ломаченко, 2026). Сходимость значений}
+Если оптимальное значение $v^*$ конечно, то
+\[
+ \alert{\sup_{1\le\alpha\le\nu-1}|v_{\mu,\alpha}-v^*|\le\nu\mu}.
+\]
+Единственность решения и сходимость центров не требуются.
+\end{block}
+\end{frame}
+\end{document}
