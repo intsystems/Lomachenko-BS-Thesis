@@ -105,64 +105,68 @@
 \href{https://www2.isye.gatech.edu/~nemirovs/Lect_IPM.pdf}{Nemirovski, лекция 2}}
 \end{frame}
 
-\begin{frame}{Средний аппроксимирующий конус}
-\begin{block}{Семейство конусов при $1\le\alpha\le\nu-1$}
+\begin{frame}{Семейство аппроксимирующих конусов}
+\begin{block}{Конусы с центром $w\in\operatorname{int}K$}
+Для $1\le\alpha\le\nu-1$ положим
 \[
- K_{w,\alpha}=\{z:-F'(w)^\top z\ge\sqrt{\alpha}\,\norm{z}\},\qquad
+ K_{w,\alpha}=\{z:-F'(w)^\top z\ge\sqrt{\alpha}\,\norm{z}\}.
+\]
+С ростом $\alpha$ конус сужается. На границах диапазона
+\[
  D_w=K_{w,\nu-1}\subseteq K\subseteq K_{w,1}.
 \]
-Для среднего конуса $\alert{\midp=\sqrt{\nu-1}}$.
 \end{block}
-\begin{block}{Связь с двойственной задачей}
-Для барьера $\Phi_\alpha(z)=-\frac{\nu}{2}\log((F'(w)^\top z)^2-\alpha\norm{z}^2)$
-при $w=x_\mu$ получаем ту же двойственную точку
-\[
- -\mu\Phi_\alpha'(w)=-\mu F'(w)=s_\mu.
-\]
-Гессианы совпадают при $\alpha=\nu/2$.
-\end{block}
-\begin{block}{Цель работы}
-Исследовать, как аппроксимация средним конусом может улучшить численные методы конической оптимизации.
-\end{block}
-\end{frame}
-
-\begin{frame}{Сходимость при произвольном выборе центров}
 \begin{block}{Аппроксимирующая задача}
-Для $w\in\operatorname{int}K$, $Aw=b$ положим
+В каждой точке $w$ с $Aw=b$ заменяем $K$ на $K_{w,\alpha}$ и находим
 \[
  v_{w,\alpha}=\inf\{c^\top z:Az=b,\ z\in K_{w,\alpha}\}.
 \]
 \end{block}
-\begin{block}{Теорема 1 (Ломаченко, 2026)}
-Сходимость центров $w_k$ к решению $x^*$ в общем случае
-\underline{не гарантирует} сходимости минимумов на средних конусах.
-Даже при единственном решении задача на среднем конусе может быть не ограничена снизу
+\begin{block}{Цель работы}
+Исследовать, как выбор центров и параметра $\alpha$ влияет на сходимость точек минимума и значений целевой функции.
+\end{block}
+{\scriptsize\color{blue}
+\href{https://doi.org/10.1007/s10208-004-0149-7}{Chua (2007), \S\,2.3}\qquad
+\href{https://optimization-online.org/wp-content/uploads/2014/10/4614.pdf}{Renegar, Sondjaja, \S\,2, 8}}
+\end{frame}
+
+\begin{frame}{Сходимость при произвольном выборе центров}
+Пусть $x^*$ --- единственное решение исходной задачи. Рассмотрим любую последовательность центров
 \[
- \alert{v_{w_k,\midp}=-\infty}\qquad \text{при всех достаточно больших }k.
+ w_k\in\operatorname{int}K,\qquad Aw_k=b,\qquad w_k\to x^*.
+\]
+\begin{block}{Теорема 1 (Ломаченко, 2026)}
+При $\alert{\alpha=\nu-1}$ минимум на каждом сечении $K_{w_k,\alpha}\cap\{z:Az=b\}$ достигается, и любой выбор точек минимума даёт $z_k\to x^*$.
+
+\medskip
+Для каждого $\alert{1\le\alpha<\nu-1}$ существуют задача и последовательность центров с указанными свойствами, для которых
+\[
+ \alert{v_{w_k,\alpha}=-\infty}\qquad\text{при всех достаточно больших }k.
 \]
 \end{block}
 \begin{block}{Геометрическая причина}
-Средний конус может выходить за пределы $K$ и содержать направление $d$ с $Ad=0$ и $c^\top d<0$. Тогда вдоль луча $w_k+td$ при $t\to+\infty$ цель убывает без ограничения.
+Конус $K_{w_k,\alpha}$ может содержать направление $d$ с $Ad=0$ и $c^\top d<0$. Тогда на луче $w_k+td$ цель не ограничена снизу.
 \end{block}
 \end{frame}
 
 \begin{frame}{Сходимость вдоль центральной траектории}
-Пусть при всех достаточно малых $\mu>0$ существуют центральные точки $x_\mu$. Для $1\le\alpha\le\nu-1$ минимум достигается. Обозначим
+Пусть $x_\mu$ существуют при всех малых $\mu>0$. Для любого $\alpha\in[1,\nu-1]$ минимум достигается. Обозначим
 \[
  z_{\mu,\alpha}\in\argmin_{Az=b,\;z\in K_{x_\mu,\alpha}}c^\top z,\qquad
  v_{\mu,\alpha}=c^\top z_{\mu,\alpha}.
 \]
 \begin{block}{Теорема 2 (Ломаченко, 2026). Сходимость точек}
-Если решение $x^*$ единственно и $x_\mu\to x^*$, то для каждого фиксированного $\alpha$ при $\mu\downarrow0$
+Если $x_\mu\to x^*$ и решение $x^*$ единственно, то
 \[
- \alert{\|z_{\mu,\alpha}-x^*\|_2\longrightarrow0}.
+ \alert{\sup_{1\le\alpha\le\nu-1}\|z_{\mu,\alpha}-x^*\|_2
+ \longrightarrow0\quad(\mu\downarrow0).}
 \]
-По непрерывности цели отсюда следует $v_{\mu,\alpha}\to v^*$.
 \end{block}
 \begin{block}{Теорема 3 (Ломаченко, 2026). Сходимость значений}
-Если оптимальное значение $v^*$ конечно, то
+Если оптимальное значение $v^*$ исходной задачи конечно, то
 \[
- \alert{\sup_{1\le\alpha\le\nu-1}|v_{\mu,\alpha}-v^*|\le\nu\mu}.
+ \alert{\sup_{1\le\alpha\le\nu-1}|v_{\mu,\alpha}-v^*|\le\nu\mu
+ \longrightarrow0\quad(\mu\downarrow0).}
 \]
 Единственность решения и сходимость центров не требуются.
 \end{block}
