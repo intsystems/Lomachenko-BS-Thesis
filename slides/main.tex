@@ -173,30 +173,30 @@
 Единственность решения и сходимость центров не требуются.
 \end{block}
 \end{frame}
-\begin{frame}{Анализ зазора через аппроксимирующие конусы}
+\begin{frame}{Оценка точности через конусный зазор}
 \small
-\begin{block}{Адаптивный выбор параметров}
-На каждом шаге выбираем $1\le\alpha_1\le\alpha_2\le\nu-1$ так, чтобы
-\[
- K\subseteq K_{x_\mu,\alpha_1},\qquad z_{\mu,\alpha_2}\in K.
-\]
-Достаточно допустимости самой точки минимума на втором конусе. Всегда подходит пара $(1,\nu-1)$.
-\end{block}
 \begin{block}{Теорема 4 (Ломаченко, 2026)}
-В точной центральной точке $x_\mu$ для любой такой пары конусов
+Пусть $v^*$ конечно, а $x_\mu$ точно решает барьерную задачу при $\mu>0$. Выберем $1\le\alpha_1\le\alpha_2\le\nu-1$ так, чтобы
+\[
+  K\subseteq K_{x_\mu,\alpha_1},\qquad z_{\mu,\alpha_2}\in K.
+\]
+Тогда $v_{\mu,\alpha_1}\le v^*\le v_{\mu,\alpha_2}$. Определим \alert{конусный зазор}
+\[
+  \alert{G_\mu:=v_{\mu,\alpha_2}-v_{\mu,\alpha_1}}.
+\]
+Этот зазор строго меньше двойственного зазора $G_\mu^{\mathrm{dual}}=\nu\mu$
 \[
  0\le c^\top z_{\mu,\alpha_2}-v^*
- \le \alert{G_\mu:=v_{\mu,\alpha_2}-v_{\mu,\alpha_1}}.
-\]
-Конусный зазор строго меньше двойственного $G_\mu^{\mathrm{dual}}=\nu\mu$
-\[
- \alert{G_\mu\le v_{\mu,\nu-1}-v_{\mu,1}
- \le\frac{\sqrt{\nu-1}-1}{\sqrt{\nu-1}+1}\,G_\mu^{\mathrm{dual}}
- <G_\mu^{\mathrm{dual}}.}
+ \le \alert{G_\mu\le
+ \frac{\sqrt{\nu-1}-1}{\sqrt{\nu-1}+1}\,G_\mu^{\mathrm{dual}}}
+ <G_\mu^{\mathrm{dual}}.
 \]
 \end{block}
-\begin{block}{Критерий остановки}
-По теореме~3 $G_\mu\to0$ при $\mu\downarrow0$ даже при адаптивном выборе параметров. При $G_\mu\le\varepsilon$ возвращаем $z_{\mu,\alpha_2}$.
+\begin{block}{Адаптивный выбор и остановка}
+Пара $(1,\nu-1)$ подходит всегда. Второй конус можно расширять, пока $z_{\mu,\alpha_2}\in K$. При любом таком выборе $G_\mu\to0$ при $\mu\downarrow0$.
+
+\smallskip
+При $G_\mu\le\varepsilon$ точка $z_{\mu,\alpha_2}$ оптимальна с точностью $\varepsilon$ по цели.
 \end{block}
 \end{frame}
 \begin{frame}{Вычислительные эксперименты}
