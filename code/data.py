@@ -1,5 +1,3 @@
-"""Чтение выбранных 28 задач SDPLIB в разреженном формате SDPA."""
-
 from pathlib import Path
 import hashlib
 import re
@@ -15,7 +13,6 @@ def family(name):
 
 
 def instances():
-    """Проверка состава и контрольных сумм до измерения времени."""
     names = []
     for line in (DATA / "SHA256SUMS").read_text().splitlines():
         digest, filename = line.split()
@@ -29,7 +26,6 @@ def instances():
 
 
 def read(name):
-    """Только одноблочные задачи mcp, gpp и qpG с известной структурой."""
     with (DATA / (name + ".dat-s")).open() as f:
         lines = (x for x in f if x.strip() and x.strip()[0] not in '"*')
         m = int(next(lines))

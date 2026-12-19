@@ -1,5 +1,3 @@
-"""Два протокола измерений. Файлы reference при решении не читаются."""
-
 from random import Random
 from time import perf_counter
 import pandas as pd

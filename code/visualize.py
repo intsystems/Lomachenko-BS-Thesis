@@ -1,5 +1,3 @@
-"""График последнего слайда ВКР."""
-
 import matplotlib.pyplot as plt
 
 

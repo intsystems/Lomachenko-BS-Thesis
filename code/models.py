@@ -1,5 +1,3 @@
-"""Двойственный барьерный метод для трёх семейств SDPLIB."""
-
 import numpy as np
 import scipy.linalg as la
 from data import read
@@ -14,7 +12,6 @@ def solve(L, b):
 
 
 class Graph:
-    """GPP решаем на грани X1=0, в BoxQP учитываем диагональный блок."""
 
     def __init__(self, name, b, B):
         n, a, i, j, v = B[0]
@@ -43,8 +40,6 @@ class Graph:
             assert n == 2 * N and len(np.unique(i[a > 0])) == 2 * N
 
     def calc(self, y, mu):
-        """Вычисляет X, левые части ограничений и масштабированный гессиан."""
-        # Отражение Хаусхолдера исключает фиксированное ядро матрицы GPP.
         S = -self.C.copy()
         S.flat[:: self.n + 1] += y
         if self.group:
@@ -75,7 +70,6 @@ class Graph:
 
 
 def solve_path(name, mode="curve"):
-    """curve: обе оценки на k=0,...,18. baseline и adaptive: до первого достижения допуска."""
     if mode not in ("curve", "baseline", "adaptive"):
         raise ValueError(mode)
     P = Graph(name, *read(name))
@@ -85,9 +79,7 @@ def solve_path(name, mode="curve"):
     steps = 0
 
     def verify(X, d, y):
-        """Проверка допустимости на исходной задаче с учётом машинной точности."""
         if P.group:
-            # Нормируем диагональ и возвращаемся на грань X1=0.
             X = X.copy()
             for _ in range(35):
                 a = 1 / np.sqrt(X.diagonal())
@@ -143,7 +135,6 @@ def solve_path(name, mode="curve"):
                 return
             if mode == "baseline" or base > 1e-5:
                 continue
-        # Используем уже построенную факторизацию Ньютона.
         h = solve(L, r)
         M = nu - h @ r
         N = nu - M
@@ -151,7 +142,6 @@ def solve_path(name, mode="curve"):
         def step(a):
             return nu / (M + np.sqrt(a * M * N / (nu - a)))
 
-        # Внешний конус при alpha=1 задаёт двойственную границу.
         t1 = step(1)
         Y = y + mu * ((M * t1 - M) / N - 1) * h
         G = X - (X * h) @ X
@@ -163,7 +153,6 @@ def solve_path(name, mode="curve"):
         D = P.d - P.d**2 * h
         if P.qp:
             beta = max(beta, (D / P.d).max())
-        # Расширяем внутренний конус до границы допустимости, с запасом.
         t = max(step(nu - 1), min(t1, (1 - 1.0e-7) / beta))
         g, v, u = verify(X - t * G, P.d - t * D, Y)
 
