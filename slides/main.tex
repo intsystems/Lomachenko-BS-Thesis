@@ -199,57 +199,33 @@
 По теореме~3 $G_\mu\to0$ при $\mu\downarrow0$ даже при адаптивном выборе параметров. При $G_\mu\le\varepsilon$ возвращаем $z_{\mu,\alpha_2}$.
 \end{block}
 \end{frame}
-\begin{frame}{Вычислительный эксперимент на задачах Max-Cut}
+\begin{frame}{Вычислительные эксперименты}
 \small
-\begin{block}{Все 13 задач Max-Cut из SDPLIB, $100\le n\le500$}
-Измеряем время до относительного зазора $\varepsilon=10^{-6}$.
-\[
- \max_{X\succeq0,\ \mathrm{diag}(X)=\mathbf1}\langle C,X\rangle
- \qquad
- \min_{\mathrm{Diag}(y)\succeq C}\mathbf1^\top y
-\]
-\end{block}
-\begin{block}{Три критерия остановки}
-\begin{itemize}
-\item Базовый критерий использует текущую прямую и двойственную точки.
-\item Фиксированная пара конусов имеет параметры $(1,n-1)$.
-\item При $\alpha_1=1$ уменьшаем $\alpha_2$, сохраняя $X_{\alpha_2}\succeq0$.
-\end{itemize}
-При зазоре до $10\varepsilon$ проверяем допустимость новых пар и разность целей.
-\end{block}
-\begin{block}{Прямо-двойственный метод CVXOPT 1.3.3 (conelp)}
-Каждый вариант потребовал \alert{140 итераций} на 13 задачах. Все 15 проверок до остановки завершились без допустимой пары, поэтому расширение конуса не запускалось.
-\end{block}
-\end{frame}
-\begin{frame}{Время остановки барьерного метода}
-\small
-В отдельной реализации решаем барьерные задачи методом Ньютона при $\mu_k=2^{-k}$. Проверку включаем при относительном зазоре до $10^{-5}$.
-
+\textbf{Барьерный метод Ньютона} (собственная реализация).\\
+13 задач Max-Cut из SDPLIB. При относительном зазоре $\le10^{-5}$ включаем адаптивную проверку конусного зазора. Порог остановки $10^{-6}$.
 \begin{center}
+% Профиль времени относительно базового критерия по timed_summary.csv.
+% Dolan and More (2002), https://arxiv.org/abs/cs/0102001
+% Clarabel, section 5, https://arxiv.org/abs/2405.12762
 \begin{tikzpicture}
-\begin{axis}[width=.96\linewidth,height=3.45cm,ytick={80,90,100,110},ymin=76,ymax=111,xmin=.55,xmax=13.45,xtick={1,...,13},tick label style={font=\scriptsize},ylabel={\scriptsize Время, \%},axis lines=left,ymajorgrids,grid style={gray!30},legend style={font=\scriptsize,draw=none,at={(.5,1.02)},anchor=south,legend columns=3,/tikz/every even column/.append style={column sep=6pt}},mark size=1.6pt]
-\addplot[black,dashed] coordinates {(.55,100)(13.45,100)};
-\addlegendentry{Базовый}
-\addplot[blue,only marks,mark=square*] coordinates {(1,103.76) (2,102.19) (3,102.07) (4,95.69) (5,101.73) (6,101.72) (7,101.92) (8,103.03) (9,98.10) (10,102.21) (11,102.68) (12,98.54) (13,97.38)};
-\addlegendentry{Фиксированный}
-\addplot[red!80!black,only marks,mark=*] coordinates {(1,90.42) (2,88.92) (3,90.22) (4,79.64) (5,85.80) (6,89.86) (7,89.45) (8,91.08) (9,84.26) (10,88.15) (11,88.36) (12,85.60) (13,83.87)};
-\addlegendentry{Адаптивный}
+\begin{axis}[
+width=.98\linewidth,height=4.95cm,xmin=77,xmax=103,ymin=-.3,ymax=13.6,
+xtick={80,85,90,95,100},ytick={0,3,6,9,13},
+tick label style={font=\scriptsize},label style={font=\footnotesize},
+xlabel={Время в процентах от базового для каждой задачи},
+ylabel={Число решённых задач},
+axis lines=left,grid=major,grid style={gray!22},
+legend style={font=\footnotesize,draw=none,at={(.5,1.02)},anchor=south,legend columns=2,/tikz/every even column/.append style={column sep=10pt}}]
+\addplot[black!65,thick,dashed] coordinates {(77,0)(100,0)(100,13)(103,13)};
+\addlegendentry{Двойственный зазор}
+\addplot[blue!80!black,very thick,const plot,mark=*,mark size=1.35pt,mark indices={2,...,14}] coordinates {(77,0) (79.639,1) (83.867,2) (84.256,3) (85.603,4) (85.800,5) (88.146,6) (88.362,7) (88.925,8) (89.454,9) (89.856,10) (90.215,11) (90.420,12) (91.078,13) (103,13)};
+\addlegendentry{С проверкой конусного зазора}
 \end{axis}
 \end{tikzpicture}
 
-{\scriptsize По горизонтали — номер задачи. Сравниваются медианы трёх запусков.}
-
 \smallskip
-\begin{tabular}{lrrr}
-& Базовый & Фиксированный & Адаптивный\\\hline
-Шаги Ньютона & 1953 & 1925 & \alert{1679}\\
-Сумма медиан, с & 3,75 & 3,77 & \alert{3,26}
-\end{tabular}
+На 10 из 13 задач время сократилось как минимум на 10\%.\\
+Сумма медиан трёх запусков снизилась с $3{,}75$ до $3{,}26$~с \alert{(на 13\%)}.
 \end{center}
-\footnotesize
-Адаптивная проверка вблизи остановки сократила время на \alert{13\%}. При проверке на каждом уровне оценка затрат выросла на 15\%.
-
-\smallskip
-\textbf{Дальнейшая работа.} Оценить влияние отклонения от центральной траектории на зазор и проверить порог включения на других классах SDP.
 \end{frame}
 \end{document}
