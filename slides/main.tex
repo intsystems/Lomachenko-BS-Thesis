@@ -171,4 +171,29 @@
 Единственность решения и сходимость центров не требуются.
 \end{block}
 \end{frame}
+\begin{frame}{\large Оценка точности текущего решения через конусный зазор}
+\small
+\begin{block}{Адаптивный выбор конусов}
+На каждом шаге выбираем $\alpha_1,\alpha_2\in[1,\nu-1]$ так, чтобы
+\[
+ z_{\mu,\alpha_1}\in K,\qquad K\subseteq K_{x_\mu,\alpha_2}.
+\]
+Всегда подходит пара $(\nu-1,1)$. По теореме~3 при $\mu\downarrow0$
+\[
+ 0\le c^\top z_{\mu,\alpha_1}-v^*
+ \le G_\mu:=v_{\mu,\alpha_1}-v_{\mu,\alpha_2}\longrightarrow0.
+\]
+\end{block}
+\begin{block}{Теорема 4 (Ломаченко, 2026)}
+В каждой точке центральной траектории конусный зазор меньше классического двойственного зазора $G_\mu^{\mathrm{dual}}=\nu\mu$.
+\[
+ \alert{G_\mu\le v_{\mu,\nu-1}-v_{\mu,1}
+ \le\frac{\sqrt{\nu-1}-1}{\sqrt{\nu-1}+1}\,G_\mu^{\mathrm{dual}}<G_\mu^{\mathrm{dual}}.}
+\]
+\end{block}
+При $G_\mu\le\varepsilon$ можно остановиться и вернуть $z_{\mu,\alpha_1}$.
+
+\medskip
+\textbf{Дальнейшая работа.} Как выбирать параметры эффективно и как меняется оценка при неточном решении барьерной задачи?
+\end{frame}
 \end{document}
