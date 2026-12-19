@@ -25,7 +25,7 @@
 \small{Научный руководитель: д.ф.-м.н. Р.\,Ф.~Хильдебранд}}
 \institute{Кафедра интеллектуальных систем ФПМИ МФТИ\\
 Специализация: Интеллектуальный анализ данных\\
-Направление: Информатика и вычислительная физика}
+Направление: Информатика и вычислительная техника}
 \date{2026}
 \begin{document}
 \setlength{\abovedisplayskip}{3pt}
@@ -59,28 +59,31 @@
 \end{frame}
 
 \begin{frame}{Барьерные методы и эллипсоиды Дикина}
+\small
+\begin{block}{Логарифмически однородный барьер}
+Барьер $F$ на $K$ называется логарифмически однородным с параметром $\nu$, если для всех $x\in\operatorname{int}K$ и $t>0$
+\[
+ F(tx)=F(x)-\nu\ln t.
+\]
+Дифференцируя по $t$ при $t=1$, получаем $F'(x)^\top x=-\nu$.
+\end{block}
 \begin{block}{Барьерный метод}
-Пусть $F$ --- логарифмически однородный самосогласованный барьер на $K$ с параметром $\nu\ge2$. При $\mu_0>0$ и $0<\sigma<1$
+Пусть $F$ самосогласован и $\nu\ge2$. При $\mu_0>0$ и $0<\sigma<1$
 \[
  x_{\mu_k}=\argmin_{Ax=b,\;x\in\operatorname{int}K}
  \{c^\top x+\mu_k F(x)\},\qquad \mu_{k+1}=\sigma\mu_k.
 \]
 \end{block}
 Для $w\in\operatorname{int}K$ положим $H=F''(w)$, $\norm{d}^2=d^\top H d$.
-\medskip
 \begin{columns}[T,onlytextwidth]
 \column{.48\textwidth}
 \begin{block}{Эллипсоид Дикина}
-\[
- E_w=\{z:\norm{z-w}\le1\}.
-\]
+\centering $E_w=\{z:\norm{z-w}\le1\}. $\par\raggedright\smallskip
 Единичный шар в локальной метрике барьера, $E_w\subseteq K$.
 \end{block}
 \column{.49\textwidth}
 \begin{block}{Конус Дикина}
-\[
- D_w=\{\lambda z:\lambda\ge0,\ z\in E_w\}.
-\]
+\centering $D_w=\{\lambda z:\lambda\ge0,\ z\in E_w\}. $\par\raggedright\smallskip
 Лучи из начала координат через $E_w$ образуют $D_w\subseteq K$.
 \end{block}
 \end{columns}
