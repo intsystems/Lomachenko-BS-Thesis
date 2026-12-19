@@ -6,6 +6,8 @@
 
 \usepackage{cmap}
 \usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage{array}
 \usepackage{multicol}
@@ -171,29 +173,83 @@
 Единственность решения и сходимость центров не требуются.
 \end{block}
 \end{frame}
-\begin{frame}{\large Оценка точности текущего решения через конусный зазор}
+\begin{frame}{Анализ зазора через аппроксимирующие конусы}
 \small
-\begin{block}{Адаптивный выбор конусов}
-На каждом шаге выбираем $\alpha_1,\alpha_2\in[1,\nu-1]$ так, чтобы
+\begin{block}{Адаптивный выбор параметров}
+На каждом шаге выбираем $1\le\alpha_1\le\alpha_2\le\nu-1$ так, чтобы
 \[
- z_{\mu,\alpha_1}\in K,\qquad K\subseteq K_{x_\mu,\alpha_2}.
+ K\subseteq K_{x_\mu,\alpha_1},\qquad z_{\mu,\alpha_2}\in K.
 \]
-Всегда подходит пара $(\nu-1,1)$. По теореме~3 при $\mu\downarrow0$
-\[
- 0\le c^\top z_{\mu,\alpha_1}-v^*
- \le G_\mu:=v_{\mu,\alpha_1}-v_{\mu,\alpha_2}\longrightarrow0.
-\]
+Достаточно допустимости самой точки минимума на втором конусе. Всегда подходит пара $(1,\nu-1)$.
 \end{block}
 \begin{block}{Теорема 4 (Ломаченко, 2026)}
-В точной центральной точке $x_\mu$ двойственный зазор равен $G_\mu^{\mathrm{dual}}=\nu\mu$. Для любой пары конусов с указанными свойствами
+В точной центральной точке $x_\mu$ для любой такой пары конусов
+\[
+ 0\le c^\top z_{\mu,\alpha_2}-v^*
+ \le \alert{G_\mu:=v_{\mu,\alpha_2}-v_{\mu,\alpha_1}}.
+\]
+Конусный зазор строго меньше двойственного $G_\mu^{\mathrm{dual}}=\nu\mu$
 \[
  \alert{G_\mu\le v_{\mu,\nu-1}-v_{\mu,1}
- \le\frac{\sqrt{\nu-1}-1}{\sqrt{\nu-1}+1}\,G_\mu^{\mathrm{dual}}<G_\mu^{\mathrm{dual}}.}
+ \le\frac{\sqrt{\nu-1}-1}{\sqrt{\nu-1}+1}\,G_\mu^{\mathrm{dual}}
+ <G_\mu^{\mathrm{dual}}.}
 \]
 \end{block}
-При $G_\mu\le\varepsilon$ можно остановиться и вернуть $z_{\mu,\alpha_1}$.
+\begin{block}{Критерий остановки}
+По теореме~3 $G_\mu\to0$ при $\mu\downarrow0$ даже при адаптивном выборе параметров. При $G_\mu\le\varepsilon$ возвращаем $z_{\mu,\alpha_2}$.
+\end{block}
+\end{frame}
+\begin{frame}{Вычислительный эксперимент на задачах Max-Cut}
+\small
+\begin{block}{Все 13 задач Max-Cut из SDPLIB, $100\le n\le500$}
+Измеряем время до относительного зазора $\varepsilon=10^{-6}$.
+\[
+ \max_{X\succeq0,\ \mathrm{diag}(X)=\mathbf1}\langle C,X\rangle
+ \qquad
+ \min_{\mathrm{Diag}(y)\succeq C}\mathbf1^\top y
+\]
+\end{block}
+\begin{block}{Три критерия остановки}
+\begin{itemize}
+\item Базовый критерий использует текущую прямую и двойственную точки.
+\item Фиксированная пара конусов имеет параметры $(1,n-1)$.
+\item При $\alpha_1=1$ уменьшаем $\alpha_2$, сохраняя $X_{\alpha_2}\succeq0$.
+\end{itemize}
+При зазоре до $10\varepsilon$ проверяем допустимость новых пар и разность целей.
+\end{block}
+\begin{block}{Прямо-двойственный метод CVXOPT 1.3.3 (conelp)}
+Каждый вариант потребовал \alert{140 итераций} на 13 задачах. Все 15 проверок до остановки завершились без допустимой пары, поэтому расширение конуса не запускалось.
+\end{block}
+\end{frame}
+\begin{frame}{Время остановки барьерного метода}
+\small
+В отдельной реализации решаем барьерные задачи методом Ньютона при $\mu_k=2^{-k}$. Проверку включаем при относительном зазоре до $10^{-5}$.
 
-\medskip
-\textbf{Дальнейшая работа.} Оценить, как отклонение от центральной траектории влияет на отношение зазоров, и разработать правило адаптивного выбора конусов.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.96\linewidth,height=3.45cm,ytick={80,90,100,110},ymin=76,ymax=111,xmin=.55,xmax=13.45,xtick={1,...,13},tick label style={font=\scriptsize},ylabel={\scriptsize Время, \%},axis lines=left,ymajorgrids,grid style={gray!30},legend style={font=\scriptsize,draw=none,at={(.5,1.02)},anchor=south,legend columns=3,/tikz/every even column/.append style={column sep=6pt}},mark size=1.6pt]
+\addplot[black,dashed] coordinates {(.55,100)(13.45,100)};
+\addlegendentry{Базовый}
+\addplot[blue,only marks,mark=square*] coordinates {(1,103.76) (2,102.19) (3,102.07) (4,95.69) (5,101.73) (6,101.72) (7,101.92) (8,103.03) (9,98.10) (10,102.21) (11,102.68) (12,98.54) (13,97.38)};
+\addlegendentry{Фиксированный}
+\addplot[red!80!black,only marks,mark=*] coordinates {(1,90.42) (2,88.92) (3,90.22) (4,79.64) (5,85.80) (6,89.86) (7,89.45) (8,91.08) (9,84.26) (10,88.15) (11,88.36) (12,85.60) (13,83.87)};
+\addlegendentry{Адаптивный}
+\end{axis}
+\end{tikzpicture}
+
+{\scriptsize По горизонтали — номер задачи. Сравниваются медианы трёх запусков.}
+
+\smallskip
+\begin{tabular}{lrrr}
+& Базовый & Фиксированный & Адаптивный\\\hline
+Шаги Ньютона & 1953 & 1925 & \alert{1679}\\
+Сумма медиан, с & 3,75 & 3,77 & \alert{3,26}
+\end{tabular}
+\end{center}
+\footnotesize
+Адаптивная проверка вблизи остановки сократила время на \alert{13\%}. При проверке на каждом уровне оценка затрат выросла на 15\%.
+
+\smallskip
+\textbf{Дальнейшая работа.} Оценить влияние отклонения от центральной траектории на зазор и проверить порог включения на других классах SDP.
 \end{frame}
 \end{document}
