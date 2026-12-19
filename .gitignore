@@ -10,3 +10,6 @@ __pycache__/
 *.nav
 *.snm
 *.synctex.gz
+code/.venv/
+code/.ipynb_checkpoints/
+code/results/
