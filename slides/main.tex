@@ -6,8 +6,6 @@
 
 \usepackage{cmap}
 \usepackage{tikz}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.17}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage{array}
 \usepackage{multicol}
@@ -23,12 +21,12 @@
 
 \input{newcommands}
 \title{О применении конусов Дикина\\в задачах конической оптимизации}
-\author[О.\,С.~Ломаченко]{Олег Станиславович Ломаченко\\
+\author[О.\,С.~Ломаченко]{Ломаченко~О.С.\\
 \small{Научный руководитель: д.ф.-м.н. Р.\,Ф.~Хильдебранд}}
 \institute{Кафедра интеллектуальных систем ФПМИ МФТИ\\
 Специализация: Интеллектуальный анализ данных\\
 Направление: Информатика и вычислительная физика}
-\date{Долгопрудный --- 2026}
+\date{2026}
 \begin{document}
 \setlength{\abovedisplayskip}{3pt}
 \setlength{\belowdisplayskip}{3pt}
@@ -57,20 +55,6 @@
                 & x\in K.
   \end{array}
 \]
-\end{block}
-\end{frame}
-
-\begin{frame}{Коническая оптимизация в машинном обучении}
-\begin{block}{Бинарная классификация (линейный SVM)}
-\href{https://www.csie.ntu.edu.tw/~cjlin/papers/libsvm.pdf}{\textcolor{blue}{Chang, Lin (2011). LIBSVM, \S\,2.1.}}
-\end{block}
-\medskip
-\begin{block}{Отбор признаков в регрессии (LASSO)}
-\href{https://doi.org/10.1111/j.2517-6161.1996.tb02080.x}{\textcolor{blue}{Tibshirani (1996). Regression Shrinkage and Selection via the Lasso.}}
-\end{block}
-\medskip
-\begin{block}{Сведение к задаче на конусе второго порядка}
-\href{https://docs.mosek.com/modeling-cookbook/cqo.html}{\textcolor{blue}{MOSEK Modeling Cookbook, \S\,3.2. Conic quadratic modeling.}}
 \end{block}
 \end{frame}
 
@@ -138,12 +122,12 @@
  w_k\in\operatorname{int}K,\qquad Aw_k=b,\qquad w_k\to x^*.
 \]
 \begin{block}{Теорема 1 (Ломаченко, 2026)}
-При $\alert{\alpha=\nu-1}$ минимум на каждом сечении $K_{w_k,\alpha}\cap\{z:Az=b\}$ достигается, и любой выбор точек минимума даёт $z_k\to x^*$.
+При $\alpha=\nu-1$ минимум на каждом сечении $K_{w_k,\alpha}\cap\{z:Az=b\}$ достигается, и любой выбор точек минимума даёт $z_k\to x^*$.
 
 \medskip
-Для каждого $\alert{1\le\alpha<\nu-1}$ существуют задача и последовательность центров с указанными свойствами, для которых
+Для каждого $1\le\alpha<\nu-1$ существуют задача и последовательность центров с указанными свойствами, для которых
 \[
- \alert{v_{w_k,\alpha}=-\infty}\qquad\text{при всех достаточно больших }k.
+ v_{w_k,\alpha}=-\infty\qquad\text{при всех достаточно больших }k.
 \]
 \end{block}
 \begin{block}{Геометрическая причина}
@@ -160,15 +144,15 @@
 \begin{block}{Теорема 2 (Ломаченко, 2026). Сходимость точек}
 Если $x_\mu\to x^*$ и решение $x^*$ единственно, то
 \[
- \alert{\sup_{1\le\alpha\le\nu-1}\|z_{\mu,\alpha}-x^*\|_2
- \longrightarrow0\quad(\mu\downarrow0).}
+ \sup_{1\le\alpha\le\nu-1}\|z_{\mu,\alpha}-x^*\|_2
+ \longrightarrow0\quad(\mu\downarrow0).
 \]
 \end{block}
 \begin{block}{Теорема 3 (Ломаченко, 2026). Сходимость значений}
 Если оптимальное значение $v^*$ исходной задачи конечно, то
 \[
- \alert{\sup_{1\le\alpha\le\nu-1}|v_{\mu,\alpha}-v^*|\le\nu\mu
- \longrightarrow0\quad(\mu\downarrow0).}
+ \sup_{1\le\alpha\le\nu-1}|v_{\mu,\alpha}-v^*|\le\nu\mu
+ \longrightarrow0\quad(\mu\downarrow0).
 \]
 Единственность решения и сходимость центров не требуются.
 \end{block}
@@ -180,15 +164,15 @@
 \[
   K\subseteq K_{x_\mu,\alpha_1},\qquad z_{\mu,\alpha_2}\in K.
 \]
-Тогда $v_{\mu,\alpha_1}\le v^*\le v_{\mu,\alpha_2}$. Определим \alert{конусный зазор}
+Тогда $v_{\mu,\alpha_1}\le v^*\le v_{\mu,\alpha_2}$. Определим конусный зазор
 \[
-  \alert{G_\mu:=v_{\mu,\alpha_2}-v_{\mu,\alpha_1}}.
+  G_\mu:=v_{\mu,\alpha_2}-v_{\mu,\alpha_1}.
 \]
 Этот зазор строго меньше двойственного зазора $G_\mu^{\mathrm{dual}}=\nu\mu$
 \[
  0\le c^\top z_{\mu,\alpha_2}-v^*
- \le \alert{G_\mu\le
- \frac{\sqrt{\nu-1}-1}{\sqrt{\nu-1}+1}\,G_\mu^{\mathrm{dual}}}
+ \le G_\mu\le
+ \frac{\sqrt{\nu-1}-1}{\sqrt{\nu-1}+1}\,G_\mu^{\mathrm{dual}}
  <G_\mu^{\mathrm{dual}}.
 \]
 \end{block}
@@ -201,31 +185,13 @@
 \end{frame}
 \begin{frame}{Вычислительные эксперименты}
 \small
-\textbf{Барьерный метод Ньютона} (собственная реализация).\\
-13 задач Max-Cut из SDPLIB. При относительном зазоре $\le10^{-5}$ включаем адаптивную проверку конусного зазора. Порог остановки $10^{-6}$.
-\begin{center}
-% Профиль времени относительно базового критерия по timed_summary.csv.
-% Dolan and More (2002), https://arxiv.org/abs/cs/0102001
-% Clarabel, section 5, https://arxiv.org/abs/2405.12762
-\begin{tikzpicture}
-\begin{axis}[
-width=.98\linewidth,height=4.95cm,xmin=77,xmax=103,ymin=-.3,ymax=13.6,
-xtick={80,85,90,95,100},ytick={0,3,6,9,13},
-tick label style={font=\scriptsize},label style={font=\footnotesize},
-xlabel={Время в процентах от базового для каждой задачи},
-ylabel={Число решённых задач},
-axis lines=left,grid=major,grid style={gray!22},
-legend style={font=\footnotesize,draw=none,at={(.5,1.02)},anchor=south,legend columns=2,/tikz/every even column/.append style={column sep=10pt}}]
-\addplot[black!65,thick,dashed] coordinates {(77,0)(100,0)(100,13)(103,13)};
-\addlegendentry{Двойственный зазор}
-\addplot[blue!80!black,very thick,const plot,mark=*,mark size=1.35pt,mark indices={2,...,14}] coordinates {(77,0) (79.639,1) (83.867,2) (84.256,3) (85.603,4) (85.800,5) (88.146,6) (88.362,7) (88.925,8) (89.454,9) (89.856,10) (90.215,11) (90.420,12) (91.078,13) (103,13)};
-\addlegendentry{С проверкой конусного зазора}
-\end{axis}
-\end{tikzpicture}
+\textbf{SDPLIB} --- библиотека задач полуопределённого программирования. Выбрали 28 задач из трёх семейств (13 Max-Cut, 13 GPP и 2 BoxQP).
 
-\smallskip
-На 10 из 13 задач время сократилось как минимум на 10\%.\\
-Сумма медиан трёх запусков снизилась с $3{,}75$ до $3{,}26$~с \alert{(на 13\%)}.
-\end{center}
+\medskip
+На каждом шаге барьерного метода Ньютона сравниваем классический двойственный зазор и конусный зазор с адаптивным выбором конуса.
+
+\medskip
+\centering
+\includegraphics[width=.98\linewidth]{figs/convergence28.pdf}
 \end{frame}
 \end{document}
